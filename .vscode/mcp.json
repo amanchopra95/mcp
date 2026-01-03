@@ -1,0 +1,13 @@
+{
+    "servers": {
+        "my-mcp-server": {
+            "type": "stdio",
+            "command": "wsl",
+            "args": [
+                "bash",
+                "-c",
+                "cd /misc/mcp/ && node build/server.js"
+            ],
+        }
+    }
+}

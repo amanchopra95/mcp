@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Alice",
+    "email": "alice@yopmail.com",
+    "address": "123 Main St, Springfield, USA",
+    "phone": "123-456-7890"
+  },
+  {
+    "id": 2,
+    "name": "key",
+    "email": "key@sid.com",
+    "address": "dbjdfdnlkmk",
+    "phone": "4579843"
+  },
+  {
+    "id": 3,
+    "name": "key",
+    "email": "key@sid.com",
+    "address": "dbjdfdnlkmk",
+    "phone": "4579843"
+  },
+  {
+    "id": 4,
+    "name": "Paul",
+    "email": "paul@paul.com",
+    "address": "jdaks",
+    "phone": "39083293"
+  },
+  {
+    "id": 5,
+    "name": "k",
+    "email": "k",
+    "address": "k",
+    "phone": "k"
+  },
+  {
+    "id": 6,
+    "name": "k",
+    "email": "k",
+    "address": "k",
+    "phone": "k"
+  }
+]
