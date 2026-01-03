@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "type": "module",
   "dependencies": {
     "@ai-sdk/openai": "^3.0.2",
     "@inquirer/prompts": "^7.5.3",
