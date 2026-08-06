@@ -1,13 +1,11 @@
 {
     "servers": {
-        "my-mcp-server": {
+        "user-mcp-server": {
             "type": "stdio",
-            "command": "wsl",
-            "args": [
-                "bash",
-                "-c",
-                "cd /misc/mcp/ && node build/server.js"
-            ],
+			"command": "node",
+			"args": [
+				"C:\\Users\\aman.chopra\\misc\\mcp\\build\\server.js"
+			]
         }
     }
 }

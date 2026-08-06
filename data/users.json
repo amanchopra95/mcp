@@ -40,5 +40,26 @@
     "email": "k",
     "address": "k",
     "phone": "k"
+  },
+  {
+    "id": 7,
+    "name": "Brooks",
+    "email": "brook@test.com",
+    "address": "Address",
+    "phone": "493392032"
+  },
+  {
+    "id": 8,
+    "name": "Collins",
+    "email": "collins@test.com",
+    "address": "Address",
+    "phone": "489389283"
+  },
+  {
+    "id": 9,
+    "name": "Naomi",
+    "email": "naomi@test.com",
+    "address": "Address",
+    "phone": "89492383"
   }
 ]

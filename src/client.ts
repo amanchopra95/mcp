@@ -5,7 +5,6 @@ import { CreateMessageRequestSchema, Prompt, PromptMessage, Tool } from "@modelc
 import { confirm, input, select } from "@inquirer/prompts"
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateText, jsonSchema } from "ai";
-import { createOllama, ollama } from "ai-sdk-ollama";
 
 
 console.log("OPENAI_API_KEY:", process.env.OPENAI_API_KEY);
@@ -18,19 +17,20 @@ const mcp = new Client({
 
 const transport = new StdioClientTransport({
     command: 'node',
-    args: ['build/server.js'],
+    args: [],
     stderr: 'ignore'
 })
 
-// const openai = createOpenAI({
-//     baseURL: 'http://localhost:8081',
-//     // apiKey: process.env.OPENAI_API_KEY || '',
-//     headers: {
-//         authorization: ''
-//     }
-// })
+const openai = createOpenAI({
+    baseURL: process.env.OPENAI_API_URL,
+    apiKey: process.env.OPENAI_API_KEY || '',
+    headers: {
+        authorization: ''
+    }
+})
 
-const model = ollama('qwen2.5-coder:7b');
+// const model = ollama('qwen2.5-coder:7b');
+const model = openai(process.env.MODEL_NAME!);
 
 async function handleServerMessagePrompt(message: PromptMessage) {
     if (message.content.type !== 'text') return;
@@ -43,7 +43,6 @@ async function handleServerMessagePrompt(message: PromptMessage) {
     if (!run) return;
 
     const { text } = await generateText({
-        // model: openai('o1'),
         model: model,
         prompt: message.content.text,
     });
@@ -164,7 +163,6 @@ async function main() {
 
         return {
             role: "user",
-            // model: openai('Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf'),
             model: model,
             stopReason: "endTurn",
             content: {

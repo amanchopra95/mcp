@@ -1,7 +1,10 @@
+import "dotenv/config"
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import z from 'zod';
 import fs from 'node:fs/promises';
+
+const PATH_TO_DATA = process.env.PATH_TO_DATA || 'data/users.json';
 
 const server = new McpServer({
     name: 'MCP Server',
@@ -26,10 +29,10 @@ server.resource(
     console.log("Fetching users data for URI:", uri.href);
     let users = [];
     try {
-        const jsonUsers = await fs.readFile("/home/amanchopra/misc/mcp/data/users.json", "utf-8");
+        const jsonUsers = await fs.readFile(PATH_TO_DATA, "utf-8");
         users = JSON.parse(jsonUsers);
     } catch (err) {
-        console.log("Failed to read users.json", JSON.stringify(err));
+        console.error("Failed to read users.json", JSON.stringify(err));
     }
 
     return {
@@ -77,7 +80,7 @@ server.tool("create-user", "Create a new user in the database", {
 async function createUser(params: {name: string, email: string, address: string, phone: string}) {
     let users: {name: string, email: string, address: string, phone: string, id: number}[] = [];
     try {
-        const jsonUsers = await fs.readFile("/home/amanchopra/misc/mcp/data/users.json", "utf-8");
+        const jsonUsers = await fs.readFile(PATH_TO_DATA, "utf-8");
         users = JSON.parse(jsonUsers);
     } catch (err) {
         console.log("Failed to read users.json", JSON.stringify(err));
@@ -85,7 +88,7 @@ async function createUser(params: {name: string, email: string, address: string,
     const id = users.length + 1;
     users.push({id, ...params});
     try {
-        await fs.writeFile("/home/amanchopra/misc/mcp/data/users.json", JSON.stringify(users, null, 2));
+        await fs.writeFile(PATH_TO_DATA, JSON.stringify(users, null, 2));
     } catch (err) {
         console.error("Failed to write users.json", JSON.stringify(err));
     }

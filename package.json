@@ -16,7 +16,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "server:build": "tsc",
     "server:dev": "tsx src/server.ts",
-    "server:inspect": "export DANGEROUSLY_OMIT_AUTH=true && npx @modelcontextprotocol/inspector npm run server:dev",
+    "server:inspect": "npx @modelcontextprotocol/inspector npm run server:dev",
     "server:build:watch": "tsc --watch",
     "client:dev": "tsx src/client.ts"
   },
