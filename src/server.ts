@@ -48,10 +48,10 @@ server.resource(
 )
 
 server.tool("create-user", "Create a new user in the database", {
-    name: z.string(),
-    email: z.string(),
-    address: z.string(),
-    phone: z.string()
+    name: z.string().describe("The name of the user"),
+    email: z.string().describe("The email of the user"),
+    address: z.string().describe("The address of the user"),
+    phone: z.string().describe("The phone number of the user")
 }, {
     title: "Create User",
     readOnlyHint: false,

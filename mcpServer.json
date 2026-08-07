@@ -1,0 +1,6 @@
+{
+    "servers": [
+        "build\\server.js"
+    ]
+        
+}

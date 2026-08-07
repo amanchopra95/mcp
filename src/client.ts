@@ -4,8 +4,8 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { CreateMessageRequestSchema, Prompt, PromptMessage, Tool } from "@modelcontextprotocol/sdk/types.js";
 import { confirm, input, select } from "@inquirer/prompts"
 import { createOpenAI } from "@ai-sdk/openai";
-import { generateText, jsonSchema } from "ai";
-
+import { generateText, jsonSchema, ToolSet } from "ai";
+import mcpServer from "../mcpServer.json";
 
 console.log("OPENAI_API_KEY:", process.env.OPENAI_API_KEY);
 
@@ -17,7 +17,7 @@ const mcp = new Client({
 
 const transport = new StdioClientTransport({
     command: 'node',
-    args: [],
+    args: mcpServer.servers,
     stderr: 'ignore'
 })
 
@@ -99,6 +99,7 @@ async function handleResource(uri: string) {
         }
     }
 
+    console.log("Fetching resource with URI:", finalUri);
     const response = await mcp.readResource({
         uri: finalUri
     })
@@ -110,25 +111,28 @@ async function handleQuery(tools: Tool[]) {
         message: "Enter your query:"
     })
 
-    const { text } = await generateText({
+
+    const payload = tools.reduce((obj, tool) => ({
+        ...obj,
+        [tool.name]: {
+            description: tool.description,
+            inputSchema: jsonSchema(tool.inputSchema),
+            execute: async (args: Record<string, any>) => {
+                return await mcp.callTool({
+                    name: tool.name,
+                    arguments: args
+                })
+            }
+        }
+    }), {} as ToolSet)
+
+    const { text, ...rest } = await generateText({
         model: model,
         prompt: query,
-        tools: tools.reduce((obj, tool) => ({
-            ...obj,
-            [tool.name]: {
-                description: tool.description,
-                parameters: jsonSchema(tool.inputSchema),
-                execute: async (args: Record<string, any>) => {
-                    return await mcp.callTool({
-                        name: tool.name,
-                        arguments: args
-                    })
-                }
-            }
-        }), {})
+        tools: payload
     }) 
 
-    console.log("Response:", text);
+    console.log("Response:", text || JSON.stringify(rest || '') || "No text generated.");
 }
 
 async function main() {
